@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Exercise 6 - Multiple Event Listeners</title>
+</head>
+<body>
+  <button id="multi">Click Me</button>
+
+  <script>
+    const btn = document.getElementById("multi");
+
+    // Only one onclick can exist
+    btn.onclick = function() { alert("First onclick!"); };
+    btn.onclick = function() { alert("Second onclick replaces the first!"); };
+
+    // But addEventListener can stack multiple
+    btn.addEventListener("click", function() { alert("Third!"); });
+    btn.addEventListener("click", function() { alert("Fourth!"); });
+  </script>
+</body>
+</html>

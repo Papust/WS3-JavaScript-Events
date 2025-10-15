@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Exercise 7 - Browser Compatibility</title>
+</head>
+<body>
+  <button id="compatBtn">Click Me</button>
+
+  <script>
+    const btn = document.getElementById("compatBtn");
+
+    function showAlert() {
+      alert("This works on modern and old browsers!");
+    }
+
+    if (window.addEventListener) {
+      // Modern browsers
+      btn.addEventListener("click", showAlert);
+    } else if (window.attachEvent) {
+      // Old Internet Explorer (before version 9)
+      btn.attachEvent("onclick", showAlert);
+    }
+  </script>
+</body>
+</html>
