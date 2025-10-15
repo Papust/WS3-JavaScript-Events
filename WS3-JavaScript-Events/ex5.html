@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Exercise 5 - addEventListener</title>
+</head>
+<body>
+  <h1 id="title">Click this text</h1>
+  <button id="remove">Remove Listener</button>
+
+  <script>
+    let title = document.getElementById("title");
+
+    function sayHello() {
+      alert("Hello World!");
+    }
+
+    // Add the event listener
+    title.addEventListener("click", sayHello);
+
+    // Remove the listener when button is clicked
+    document.getElementById("remove").addEventListener("click", function() {
+      title.removeEventListener("click", sayHello);
+      alert("Listener removed!");
+    });
+  </script>
+</body>
+</html>
